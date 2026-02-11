@@ -1,0 +1,26 @@
+# Agno - Framework de agentes
+agno>=2.0.0
+
+# AWS Bedrock
+boto3>=1.34.0
+aioboto3>=12.0.0  # Para suporte assíncrono
+
+# Vector database
+lancedb>=0.5.0
+pylance>=2.0.0
+tantivy>=0.25.0
+
+# Embeddings
+openai>=1.0.0
+
+# Processamento de documentos
+pypdf>=4.0.0
+python-docx>=1.0.0
+python-pptx>=0.6.0
+
+# Dados tabulares
+pandas>=2.0.0
+pyarrow>=23.0.0
+
+# Utilidades
+python-dotenv>=1.0.0
