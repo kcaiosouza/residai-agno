@@ -1,0 +1,20 @@
+[project]
+name = "residai-agno"
+version = "0.1.0"
+description = "Agente Agno com AWS Bedrock e LanceDB"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "agno",
+    "boto3",
+    "aioboto3",
+    "lancedb",
+    "tantivy",
+    "openai",
+    "pypdf",
+    "python-docx",
+    "python-pptx",
+    "pandas",
+    "pyarrow",
+    "python-dotenv",
+]
