@@ -15,7 +15,7 @@ services:
       - postgres_data:/bitnami/postgresql
     
     healthcheck:
-      test: [ "CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}" ]
+      test: ["CMD-SHELL", "psql -U ${DB_USER} -d ${DB_NAME} -c 'SELECT 1'"]
       interval: 15s
       timeout: 10s
       retries: 3
