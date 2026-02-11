@@ -1,4 +1,38 @@
 services:
+  server:
+    build: 
+      context: .
+    container_name: residai_api
+
+    env_file:
+      - .env
+
+    environment:
+      - DATABASE_URL=${DATABASE_URL}
+
+    volumes:
+      - lancedb_data:/lancedb_data
+
+    expose:
+      - "8000"
+
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.backend-novo.rule=Host(`residai.minklab.cloud`)"
+      - "traefik.http.routers.backend-novo.entrypoints=websecure"
+      - "traefik.http.routers.backend-novo.tls.certresolver=le"
+      - "traefik.http.services.backend-novo.loadbalancer.server.port=8000"
+
+    networks:
+      - web
+      - residai_network
+
+    depends_on: 
+      postgres_db:
+        condition: service_healthy
+
+    restart: unless-stopped
+
   postgres_db:
     image: bitnami/postgresql
     container_name: residai_postgres
