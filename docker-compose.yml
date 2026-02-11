@@ -9,9 +9,10 @@ services:
 
     environment:
       - DATABASE_URL=${DATABASE_URL}
+      - LANCEDB_URI=/app/data/lancedb
 
     volumes:
-      - lancedb_data:/data/lancedb
+      - lancedb_data:/app/data/lancedb
 
     expose:
       - "8000"
