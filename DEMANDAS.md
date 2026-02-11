@@ -11,13 +11,13 @@ Transformar o agente CLI atual em uma API REST usando FastAPI, com autenticaçã
 **Descrição:** Criar docker-compose.yml com PostgreSQL e aplicação Python interligados.
 
 **Critérios de Aceite:**
-- [ ] Container PostgreSQL 15+ configurado
-- [ ] Container Python 3.11+ configurado
-- [ ] Volumes persistentes para banco e LanceDB
-- [ ] Network interna entre containers
-- [ ] Variáveis de ambiente via .env
-- [ ] Healthcheck para PostgreSQL
-- [ ] README atualizado com comandos docker
+- [x] Container PostgreSQL 15+ configurado
+- [x] Container Python 3.11+ configurado
+- [x] Volumes persistentes para banco e LanceDB
+- [x] Network interna entre containers
+- [x] Variáveis de ambiente via .env
+- [x] Healthcheck para PostgreSQL
+- [x] README atualizado com comandos docker
 
 **Arquivos:**
 - `docker-compose.yml`

@@ -12,53 +12,51 @@ Agente simples usando Agno que responde perguntas baseadas em arquivos locais, u
 
 ## 🚀 Instalação
 
-### 1. Criar ambiente virtual
-
+### 1. Configurar variáveis de ambiente
 ```bash
-python -m venv venv
-source venv/bin/activate  # Linux/Mac
-# ou
-venv\Scripts\activate  # Windows
+cp .env.example .env
+# Edite o .env com suas credenciais AWS, OpenAI e as do banco:
+# DB_USER, DB_PASSWORD, DB_NAME, DATABASE_URL
 ```
 
-### 2. Instalar dependências
+### 2. Subir a infraestrutura
 
 ```bash
-pip install -r requirements.txt
+docker-compose up -d --build
+#Este comando builda a imagem Python 3.11-slim otimizada e sobe o banco PostgreSQL com healthcheck.
+```
+
+### 3. Acompanhar execução
+```bash
+docker-compose logs -f server
 ```
 
 ## ⚙️ Configuração
 
-### 1. Configurar credenciais AWS
-
-Você precisa ter acesso ao AWS Bedrock com Claude habilitado.
-
-```bash
-export AWS_ACCESS_KEY_ID=sua_access_key
-export AWS_SECRET_ACCESS_KEY=sua_secret_key
-export AWS_REGION=us-east-1
-```
-
-Ou crie um arquivo `.env`:
+### 1. ⚙️ Configuração do arquivo .env
+#### Seu arquivo .env deve conter as seguintes chaves:
 
 ```bash
-cp .env.example .env
-# Edite o .env com suas credenciais
+# AWS Bedrock
+AWS_ACCESS_KEY_ID=sua_key
+AWS_SECRET_ACCESS_KEY=seu_secret
+AWS_REGION=us-east-1
+
+# OpenAI (Para Embeddings)
+OPENAI_API_KEY=sk-...
+
+# PostgreSQL (Infra Docker)
+DB_USER=docker
+DB_PASSWORD=docker
+DB_NAME=residai_db
+DATABASE_URL=postgresql://docker:docker@postgres_db:5432/residai_db
 ```
 
-### 2. Configurar OpenAI API Key
-
-Necessário para gerar embeddings dos documentos:
-
-```bash
-export OPENAI_API_KEY=sua_openai_key
-```
-
-### 3. Habilitar Claude no AWS Bedrock
+### 2. Habilitar Claude no AWS Bedrock
 
 1. Acesse o console AWS Bedrock
 2. Vá em "Model access"
-3. Solicite acesso ao modelo: `anthropic.claude-3-5-sonnet-20241022-v2:0`
+3. Solicite acesso ao modelo: `s.anthropic.claude-3-5-sonnet-20241022-v2:0`
 
 ## 📂 Estrutura do Projeto
 
@@ -66,7 +64,10 @@ export OPENAI_API_KEY=sua_openai_key
 .
 ├── agent.py              # Código principal do agente
 ├── requirements.txt      # Dependências Python
+├── Dockerfile            # Imagem Python otimizada (Multi-stage)
+├── docker-compose.yml    # Orquestração (API + Postgres)
 ├── .env.example          # Exemplo de configuração
+├── .env                  # Variáveis de ambiente (não versionado)
 ├── documents/            # Pasta com seus documentos (criar)
 │   ├── documento1.pdf
 │   ├── documento2.txt
@@ -94,18 +95,20 @@ Formatos suportados:
 
 ### 2. Primeira execução
 
-Na primeira vez, o agente processará todos os documentos:
+Na primeira execução, ou quando adicionar novos arquivos, você deve garantir que o Agno processe a base de conhecimento:
 
 ```python
 # Edite agent.py e mude para recreate=True
 load_knowledge_base(agent, recreate=True)
 ```
+### 3. Interagir com o Agente
+Se estiver usando Docker, você pode entrar no container para rodar o modo interativo:
 
 ```bash
-python agent.py
+docker exec -it residai-agno-server python agent.py
 ```
 
-### 3. Execuções seguintes
+### 4. Execuções seguintes
 
 Após processar os documentos uma vez, use `recreate=False`:
 
